@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard · Smart Bin Monitoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> Smart Bin Monitoring</div>
+    <nav>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="userinfo">
+      <span id="currentUserName"></span>
+      <button class="logout" onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <main>
+    <h1 class="page-title">Market Bin Fill Levels</h1>
+    <p class="page-sub">Live readings from ultrasonic sensors via LoRa · auto-refreshing</p>
+
+    <div class="summary-strip">
+      <div class="summary-card"><div class="label">Bins monitored</div><div class="value" id="statTotal">–</div></div>
+      <div class="summary-card ok"><div class="label">Normal</div><div class="value" id="statOk">–</div></div>
+      <div class="summary-card warn"><div class="label">Filling up</div><div class="value" id="statWarn">–</div></div>
+      <div class="summary-card alert"><div class="label">Needs collection</div><div class="value" id="statAlert">–</div></div>
+    </div>
+
+    <div id="binGrid" class="bin-grid">
+      <div class="empty-state">Loading bin data…</div>
+    </div>
+
+    <div class="panel" style="margin-top:26px;">
+      <h2>Suggested collection route</h2>
+      <p class="page-sub" style="margin-bottom:14px;">Bins at or above their alert threshold, ordered for the shortest collection trip.</p>
+      <div id="routeBox"><div class="empty-state">Loading route…</div></div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

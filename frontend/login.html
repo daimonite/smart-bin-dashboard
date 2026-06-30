@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login · Smart Bin Monitoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-screen">
+    <div class="login-card">
+      <div class="brand-title">🚮 Smart Bin Monitoring</div>
+      <div class="brand-sub">Dar es Salaam Market Areas · Sign in to continue</div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- API_BASE_URL is read by js/config.js, edit that file to point at your backend -->
+  <script src="js/config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
